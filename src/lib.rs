@@ -340,6 +340,20 @@ impl Planner {
         .card(CARD)
     }
 
+    /// The smallest vehicle of the list that takes the whole load, when
+    /// it is not the one in use: a larger one when the load is left out,
+    /// a smaller one when there is room to spare.
+    fn smallest_that_fits(self, items: &[Item]) -> Option<usize> {
+        let total: u32 = items.iter().map(|item| item.quantity).sum();
+        if total == 0 || total as usize > 300 {
+            return None;
+        }
+        let mut order: Vec<usize> = (0..VEHICLES.len()).collect();
+        order.sort_by(|a, b| VEHICLES[*a].bay.cubic_metres().total_cmp(&VEHICLES[*b].bay.cubic_metres()));
+        let found = order.into_iter().find(|index| pack::pack(VEHICLES[*index].bay, items).fits())?;
+        (found != self.vehicle.get()).then_some(found)
+    }
+
     fn verdict(self, bay: Bay, items: &[Item], plan: &Plan) -> impl View + use<> {
         let total: u32 = items.iter().map(|item| item.quantity).sum();
         let fits = plan.fits() && total > 0;
@@ -367,7 +381,13 @@ impl Planner {
             )
         };
         let (ink, soft) = if fits || total == 0 { (GOOD, GOOD_SOFT) } else { (BAD, BAD_SOFT) };
-        vstack!(text(title).font(Font::Title).bold().foreground_color(ink), text(detail).font(Font::Callout).foreground_color(INK),)
+        let vehicle = self.vehicle;
+        let advice = self.smallest_that_fits(items).map(|index| {
+            let name = VEHICLES[index].name;
+            let line = if fits { format!("Um veículo menor também leva tudo: {name}.") } else { format!("O menor veículo que leva tudo: {name}.") };
+            hstack!(text(line).font(Font::Callout).foreground_color(INK), button(text("Usar este"), move || vehicle.set(index))).spacing(10.0)
+        });
+        vstack!(text(title).font(Font::Title).bold().foreground_color(ink), text(detail).font(Font::Callout).foreground_color(INK), advice)
             .spacing(4.0)
             .alignment(HorizontalAlignment::Leading)
             .card(soft)

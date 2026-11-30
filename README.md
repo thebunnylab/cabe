@@ -28,6 +28,8 @@ experiência.
   que eles entram — do fundo para a porta. O volume da vez fica branco.
 - **Diz o que fica de fora** e quantos de cada tipo, para trocar de veículo
   ou dividir a carga.
+- **Indica o menor veículo que leva tudo**: o maior necessário quando a
+  carga não cabe, um menor (e mais barato) quando sobra espaço.
 - **Respeita "só em pé"**: geladeira e máquina de lavar giram no piso, mas
   não deitam.
 - **Veículos prontos e sob medida**: furgão, van, VUC, toco, carreta,
