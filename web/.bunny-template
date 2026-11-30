@@ -1,0 +1,5 @@
+# Written by `bunny new`. Keep it: `bunny` reads which template this folder
+# came from, and which of its files you have changed since.
+template web 1
+cli 0.5.0
+file 831fedbc526b66b3 index.html
