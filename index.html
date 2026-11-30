@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- The app's page. It is yours to edit: `bunny` fills the @BUNNY_…@
+     markers on each build — the one at the end of the body becomes the
+     app's wasm and the framework's glue. The app draws into #app, sized
+     by this page's own CSS. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The page is a desk's: a list beside a picture. A phone lays it out
+         at that width and shows it whole, zoomed out. -->
+    <meta name="viewport" content="width=1100" />
+    <title>Cabe?</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" tabindex="0"></div>
+    <script>window.BUNNY_WASM = "cabe.3a92126714.wasm";</script>
+    <script src="surface.c22bf5d90c.js"></script>
+    <script src="glue_gl.d953832569.js"></script>
+    <script src="glue.46c2df0880.js"></script>
+  </body>
+</html>
